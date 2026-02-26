@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 개발자 포트폴리오 & 블로그 (Developer Portfolio & Blog)
 
-## Getting Started
+Next.js 16 App Router를 기반으로 구축된 개인 포트폴리오 및 기술 블로그입니다.
+웹상에서 직접 글을 작성할 수 있는 Tiptap 기반의 자체 에디터(CMS)와 애니메이션이 적용된 UI 컴포넌트로 구성되어 있습니다.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🏗️ 프로젝트 구성 (Project Structure & Features)
+
+이 프로젝트는 크게 **포트폴리오(소개)** 영역과 **블로그(에디터 포함)** 영역으로 나뉘어 구성됩니다.
+
+### 1. 포트폴리오 (Portfolio)
+- **홈 / 프로필**: 개발자 소개, 보유 기술 스택, 핵심 역량을 보여주는 메인 페이지.
+- **프로젝트 (Projects)**: 진행한 프로젝트 목록, 주요 기여도, 사용 기술 및 관련 링크(GitHub, 배포 URL) 제공.
+- **인터랙션 UI**: GSAP과 Framer Motion을 활용해 스크롤 연동 및 부드러운 화면 전환 애니메이션 적용.
+
+### 2. 기술 블로그 & 자체 CMS (Blog & Admin)
+- **WYSIWYG 에디터**: Tiptap을 활용하여 웹 브라우저에서 직접 블로그 글을 작성하고 포맷팅할 수 있는 자체 에디터 구현.
+- **관리자 인증 (Auth)**: Supabase Auth를 연동하여 관리자(본인)만 글을 작성/수정/삭제할 수 있는 안전한 권한 관리.
+- **데이터베이스 (DB)**: Supabase PostgreSQL을 사용하여 포스트 데이터 및 이미지 스토리지 관리.
+- **다크 모드 지원**: `next-themes`를 활용한 시스템/다크/라이트 테마 전환 기능.
+
+### 📂 디렉토리 구조 (Directory Layout)
+```text
+📦 src
+ ┣ 📂 app               # Next.js App Router (페이지 라우팅)
+ ┃ ┣ 📂 (admin)         # 관리자 전용 라우트 (글쓰기 에디터 등)
+ ┃ ┣ 📂 blog            # 블로그 게시글 목록 및 상세 페이지
+ ┃ ┗ 📂 projects        # 프로젝트 소개 페이지
+ ┣ 📂 components        # 공통 및 도메인 컴포넌트
+ ┃ ┣ 📂 editor          # Tiptap 기반 블로그 에디터 컴포넌트
+ ┃ ┣ 📂 ui              # shadcn/ui 기반 재사용 원시 컴포넌트
+ ┃ ┗ 📂 animations      # 애니메이션 래퍼(Wrapper) 및 모션 컴포넌트
+ ┣ 📂 hooks             # 재사용 가능한 커스텀 React 훅
+ ┣ 📂 lib               # Supabase 클라이언트, ky API 클라이언트, cn 함수 등
+ ┗ 📂 store             # Zustand를 활용한 전역 상태 관리
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ 기술 스택 (Tech Stack)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework & Core**: Next.js 16 (App Router), React 19, TypeScript
+- **Styling**: Tailwind CSS v4, shadcn/ui
+- **Animation**: GSAP, Framer Motion
+- **Editor**: Tiptap (@tiptap/react, starter-kit 등)
+- **Backend & Auth**: Supabase (PostgreSQL, Auth, Storage)
+- **State & Data**: Zustand, React Query (TanStack Query), ky
+- **Tooling**: Biome (Linter/Formatter), pnpm
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📦 시작하기 (Getting Started)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. 패키지 설치
+```bash
+pnpm install
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. 환경 변수 설정
+최상단에 `.env.local` 파일을 생성하고 Supabase 관련 키를 입력합니다.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-## Deploy on Vercel
+### 3. 개발 서버 실행
+```bash
+pnpm dev
+```
+로컬 서버가 실행되면 브라우저에서 [http://localhost:3000](http://localhost:3000)으로 접속하여 결과를 확인할 수 있습니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 주요 명령어 (Scripts)
+
+- `pnpm dev`: 로컬 개발 서버 실행
+- `pnpm build`: 프로덕션 빌드 생성
+- `pnpm start`: 프로덕션 빌드 실행
+- `pnpm lint`: Biome 린트 검사
+- `pnpm format`: Biome 자동 포맷팅
