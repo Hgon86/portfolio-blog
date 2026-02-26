@@ -1,6 +1,6 @@
-import { FadeUp } from '@/components/animations/FadeUp'
-import { ArrowRight, Github, Mail, Linkedin } from 'lucide-react'
+import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react'
 import Link from 'next/link'
+import { FadeUp } from '@/shared/ui/animations/FadeUp'
 
 export default function Home() {
 	return (

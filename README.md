@@ -23,17 +23,20 @@ Next.js 16 App Router를 기반으로 구축된 개인 포트폴리오 및 기�
 ### 📂 디렉토리 구조 (Directory Layout)
 ```text
 📦 src
- ┣ 📂 app               # Next.js App Router (페이지 라우팅)
+ ┣ 📂 app               # Next.js App Router (페이지 라우팅, 글로벌 레이아웃)
  ┃ ┣ 📂 (admin)         # 관리자 전용 라우트 (글쓰기 에디터 등)
  ┃ ┣ 📂 blog            # 블로그 게시글 목록 및 상세 페이지
  ┃ ┗ 📂 projects        # 프로젝트 소개 페이지
- ┣ 📂 components        # 공통 및 도메인 컴포넌트
- ┃ ┣ 📂 editor          # Tiptap 기반 블로그 에디터 컴포넌트
- ┃ ┣ 📂 ui              # shadcn/ui 기반 재사용 원시 컴포넌트
- ┃ ┗ 📂 animations      # 애니메이션 래퍼(Wrapper) 및 모션 컴포넌트
- ┣ 📂 hooks             # 재사용 가능한 커스텀 React 훅
- ┣ 📂 lib               # Supabase 클라이언트, ky API 클라이언트, cn 함수 등
- ┗ 📂 store             # Zustand를 활용한 전역 상태 관리
+ ┣ 📂 views             # 특정 페이지 라우트에 매핑되는 컴포넌트 조합
+ ┣ 📂 widgets           # 재사용 가능한 독립적인 복합 UI 블록 (Header, Footer 등)
+ ┣ 📂 features          # 특정 비즈니스 가치를 지닌 사용자 상호작용 로직
+ ┣ 📂 entities          # 비즈니스 도메인 모델 및 데이터 기반 컴포넌트
+ ┗ 📂 shared            # 도메인에 종속되지 않는 공통 모듈
+   ┣ 📂 api             # Supabase, ky 등 외부 통신 클라이언트
+   ┣ 📂 hooks           # 재사용 가능한 커스텀 React 훅
+   ┣ 📂 lib             # 공통 유틸리티 함수 (cn 등)
+   ┣ 📂 model           # Zustand 기반 전역 상태 관리
+   ┗ 📂 ui              # shadcn/ui 기반 원시 컴포넌트 및 기본 UI 요소
 ```
 
 ---
