@@ -44,6 +44,19 @@
    - **GSAP**: 복잡한 스크롤 애니메이션(`ScrollTrigger`), 요소 간의 시간차 타임라인(`Timeline`), 그리고 세밀한 SVG 및 3D/인터랙티브 모션이 필요할 때 사용합니다.
 4. **클라이언트/서버 경계**: 애니메이션이나 상태(`useState`), 브라우저 API를 사용하는 컴포넌트는 반드시 최상단에 `"use client"`를 선언하고, 가급적 클라이언트 컴포넌트를 최소 단위로 분리하여 트리 말단에 배치하세요.
 
+## 📝 코딩 컨벤션 및 모던 프랙티스 (Coding Standards)
+이 프로젝트는 최신 React 및 TypeScript 트렌드를 따르며, Biome을 통해 포맷팅을 강제합니다.
+1. **함수 선언 (Functions)**:
+   - **React 컴포넌트**: 최상위 스코프에서 `export default function ComponentName() {}` 또는 `export function ComponentName() {}` 형태를 사용합니다. (호이스팅 및 React DevTools 디버깅 최적화)
+   - **유틸리티 및 핸들러 함수**: 화살표 함수 `const handler = () => {}` 형태를 사용합니다.
+2. **TypeScript (Types & Interfaces)**:
+   - Props 및 데이터 구조 정의 시 `type` 사용을 기본으로 하며, 확장이 반드시 필요한 객체 설계 시에만 `interface`를 사용합니다.
+   - 가능하면 타입 추론을 적극 활용하여 불필요한 타입 명시를 줄입니다.
+3. **상태 관리**:
+   - 서버 데이터 (비동기): `React Query (@tanstack/react-query)` 사용.
+   - 전역 UI 상태: `Zustand` 사용.
+   - 로컬 상태: 가급적 최소화하며 파생 상태(Derived State)를 활용합니다.
+
 ## ⚙️ 패키지 매니저 및 명령어 (Workflows)
 - 패키지 매니저는 반드시 **PNPM**을 사용합니다. (명령어: `pnpm install`, `pnpm add` 등)
 - 린트 검사: `pnpm run lint` (`biome check .`)
