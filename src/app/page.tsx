@@ -6,18 +6,18 @@ export default function Home() {
 	return (
 		<main className="min-h-screen flex flex-col items-center justify-center -mt-16 px-6 relative overflow-hidden">
 			{/* 백그라운드 효과 (h-creations 느낌) */}
-			<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -z-10" />
+			<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-primary/20 rounded-full blur-[120px] -z-10" />
 
 			<section className="max-w-3xl text-center flex flex-col items-center z-10">
 				<FadeUp delay={0.1}>
-					<div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 mb-8 mx-auto shadow-2xl" />
+					<div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-linear-to-tr from-blue-500 to-purple-500 mb-8 mx-auto shadow-2xl" />
 				</FadeUp>
 
 				<FadeUp delay={0.2}>
 					<h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight">
 						사용자 경험을 고민하는
 						<br />
-						<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
+						<span className="text-transparent bg-clip-text bg-linear-to-r from-blue-500 to-purple-500">
 							프론트엔드 개발자
 						</span>
 					</h1>
